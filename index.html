@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berry Catch - 增强版</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="screen">
+        <div class="loading-content">
+            <h1>Berry Catch</h1>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <p id="loadingText">Loading...</p>
+        </div>
+    </div>
+
+    <!-- Start Screen -->
+    <div id="startScreen" class="screen hidden">
+        <div class="start-content">
+            <h1 class="game-title">BERRY CATCH</h1>
+            <p class="game-subtitle">Catch berries, avoid pinecones!</p>
+            <div class="tutorial-box">
+                <h3>Instructions</h3>
+                <ul>
+                    <li>Use ← → ↑ ↓ or WASD keys to move character</li>
+                    <li>Collect berries to earn points</li>
+                    <li>Avoid pinecones to protect life</li>
+                    <li>Collect 3 berries in a row to enter Combo Mode</li>
+                    <li>Collect golden berries for special rewards</li>
+                    <li>Berry rush starts after 30 seconds!</li>
+                </ul>
+            </div>
+            <div class="high-score">High Score: <span id="highScoreDisplay">0</span></div>
+            <button id="startButton" class="game-button">START GAME</button>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen" class="screen hidden">
+        <canvas id="gameCanvas" width="1280" height="720"></canvas>
+        
+        <!-- Game UI -->
+        <div class="game-ui">
+            <div class="ui-top">
+                <div class="ui-left">
+                    <span class="ui-label">Berries: <span id="scoreDisplay">0</span></span>
+                </div>
+                <div class="ui-center-top">
+                    <div class="energy-bar-container">
+                        <div class="energy-bar-label">Energy</div>
+                        <div class="energy-bar-bg">
+                            <div class="energy-bar-fill" id="energyBarFill"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ui-right">
+                    <span class="ui-label">Life: <span id="lifeDisplay">3</span></span>
+                </div>
+            </div>
+            <div class="ui-center">
+                <div id="comboDisplay" class="combo-indicator hidden">COMBO! 2x Points!</div>
+                <div id="dizzyDisplay" class="dizzy-indicator hidden">Dizzy...</div>
+                <div id="comboCounter" class="combo-counter hidden">Combo: <span id="comboCount">0</span></div>
+            </div>
+            <div class="ui-bottom">
+                <div class="ui-label">Level: <span id="levelDisplay">1</span></div>
+            </div>
+        </div>
+
+        <!-- Mobile Controls -->
+        <div id="mobileControls" class="mobile-controls hidden">
+            <div class="mobile-controls-grid">
+                <button class="control-btn control-btn-up" id="upBtn">↑</button>
+                <div class="mobile-controls-row">
+                    <button class="control-btn" id="leftBtn">←</button>
+                    <button class="control-btn" id="downBtn">↓</button>
+                    <button class="control-btn" id="rightBtn">→</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause Overlay -->
+        <div id="pauseOverlay" class="pause-overlay hidden">
+            <div class="pause-content">
+                <h2>Game Paused</h2>
+                <p>Press P to Continue</p>
+            </div>
+        </div>
+
+        <!-- Debug Info -->
+        <div id="debugInfo" class="debug-info hidden">
+            <div>FPS: <span id="fpsDisplay">0</span></div>
+            <div>Items: <span id="itemsCount">0</span></div>
+            <div>Collisions: <span id="collisionsCount">0</span></div>
+        </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameOverScreen" class="screen hidden">
+        <div class="game-over-content">
+            <h1 id="gameOverTitle">GAME OVER</h1>
+            <div class="stats-box">
+                <div class="stat-item">
+                    <span class="stat-label">Final Score:</span>
+                    <span class="stat-value" id="finalScore">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Berries Collected:</span>
+                    <span class="stat-value" id="totalBerries">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Level Reached:</span>
+                    <span class="stat-value" id="finalLevel">1</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">High Score:</span>
+                    <span class="stat-value" id="newHighScore">0</span>
+                </div>
+            </div>
+            <button id="restartButton" class="game-button">PLAY AGAIN</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
